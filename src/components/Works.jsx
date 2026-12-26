@@ -24,33 +24,19 @@ const ProjectCard = ({ project }) => (
   </Tilt>
 );
 
-const Grid = ({ projects }) => (
-  <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
-    {projects.map((p) => <li key={p.slug}><ProjectCard project={p} /></li>)}
-  </ul>
+const Works = ({ projects }) => (
+  <>
+    <motion.div variants={textVariant()}>
+      <p className={styles.sectionSubText}>My work</p>
+      <h2 className={styles.sectionHeadText}>Projects.</h2>
+    </motion.div>
+    <p className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]">
+      What I built this year, for clients and for myself. Open any project for the problem, my part in it and the stack.
+    </p>
+    <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      {projects.map((p) => <li key={p.slug}><ProjectCard project={p} /></li>)}
+    </ul>
+  </>
 );
-
-const Works = ({ projects }) => {
-  const recent = projects.filter((p) => p.tier !== "earlier");
-  const earlier = projects.filter((p) => p.tier === "earlier");
-  return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>My work</p>
-        <h2 className={styles.sectionHeadText}>Projects.</h2>
-      </motion.div>
-      <p className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]">
-        What I built this year, for clients and for myself. Open any project for the problem, my part in it and the stack.
-      </p>
-      <Grid projects={recent} />
-      {earlier.length > 0 && (
-        <>
-          <h3 className="mt-20 text-white font-black text-[30px] sm:text-[40px]">Earlier builds.</h3>
-          <Grid projects={earlier} />
-        </>
-      )}
-    </>
-  );
-};
 
 export default SectionWrapper(Works, "work");

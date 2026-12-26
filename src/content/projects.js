@@ -1,7 +1,6 @@
 // Every project on the site. Images go in public/work.
 //
-// tier: 'featured' also plays on the monitor in the 3D scene, 'more' and
-//       'earlier' are cards further down the page.
+// tier: 'featured' also plays on the monitor in the 3D scene, 'more' doesn't.
 
 export const projects = [
   {
@@ -157,7 +156,7 @@ export const projects = [
     ],
     stack: ['Next.js', 'ElevenLabs', 'Gemini', 'Supabase'],
     image: '/work/ai-caller.webp',
-    links: [],
+    links: [{ label: 'Open the demo', url: 'https://premura-cold-caller.vercel.app/' }],
   },
   {
     slug: 'lead-qualifier',
@@ -185,7 +184,7 @@ export const projects = [
     name: 'AG Hair Ventures',
     tier: 'more',
     role: 'Full-stack developer',
-    status: 'Store and admin built',
+    status: 'Online',
     year: '2026',
     summary:
       'An online store for wigs and hair care, with retail and wholesale pricing, custom wig orders, Paystack checkout and an admin area.',
@@ -199,7 +198,7 @@ export const projects = [
     ],
     stack: ['Next.js', 'Supabase', 'Paystack'],
     image: '/work/ag-hair.webp',
-    links: [],
+    links: [{ label: 'Visit the store', url: 'https://aghairventures.com' }],
   },
   {
     slug: 'chulii',
@@ -225,52 +224,5 @@ export const projects = [
       ],
     },
     links: [],
-  },
-
-  {
-    slug: 'pixel',
-    name: 'Pixel Ecommerce',
-    tier: 'earlier',
-    year: 'Earlier',
-    summary: 'A store management dashboard with orders, staff and sales charts.',
-    stack: ['React', 'Syncfusion', 'Tailwind CSS'],
-    image: '/work/pixel.webp',
-    links: [
-      { label: 'Demo', url: 'https://pixel-ten-alpha.vercel.app/' },
-      { label: 'Code', url: 'https://github.com/Sageikot001/Initial-Dashboard-Commit' },
-    ],
-  },
-  {
-    slug: 'blink',
-    name: 'Blink',
-    tier: 'earlier',
-    year: 'Earlier',
-    summary: 'A data manager for a delivery business: clients, staff, daily costs and delivery times.',
-    stack: ['TypeScript', 'Styled Components', 'Material UI'],
-    image: '/work/blink.webp',
-    links: [{ label: 'Code', url: 'https://github.com/jacquesikot/blinck-data-manager' }],
-  },
-  {
-    slug: 'cinematrix',
-    name: 'Cinematrix',
-    tier: 'earlier',
-    year: 'Earlier',
-    summary: 'A film browsing app.',
-    stack: ['React', 'CSS'],
-    image: '/work/cinematrix.webp',
-    links: [
-      { label: 'Demo', url: 'https://cinematrix-eta.vercel.app/' },
-      { label: 'Code', url: 'https://github.com/Sageikot001/Cinematrix' },
-    ],
-  },
-  {
-    slug: 'friendlink',
-    name: 'Friendlink',
-    tier: 'earlier',
-    year: 'Earlier',
-    summary: 'A social app where people post, edit, like and save.',
-    stack: ['React', 'TypeScript', 'TanStack Query', 'Appwrite'],
-    image: '/work/friendlink.webp',
-    links: [{ label: 'Demo', url: 'https://friendlink-flax.vercel.app/' }],
   },
 ];
