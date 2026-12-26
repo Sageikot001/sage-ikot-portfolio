@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { styles } from "../styles";
 import Cover from "../components/Cover";
+import Gallery from "../components/Gallery";
 import Tags from "../components/Tags";
 import NotFound from "./NotFound";
 
@@ -60,6 +61,7 @@ const Project = ({ projects }) => {
       <div className="green-pink-gradient p-[1px] rounded-[17px] mt-10">
         <Cover project={project} className={`w-full ${project.image_style === "icon" ? "aspect-[16/8]" : "aspect-[16/10]"}`} />
       </div>
+      {project.gallery && <Gallery gallery={project.gallery} name={project.name} />}
       <div className="mt-14 grid lg:grid-cols-[2fr_1fr] gap-12">
         <div>
           {project.problem && (

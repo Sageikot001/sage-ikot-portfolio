@@ -6,7 +6,8 @@ import { Footer, Navbar } from "./components";
 import Home from "./pages/Home";
 import Project from "./pages/Project";
 import NotFound from "./pages/NotFound";
-import { useContent } from "./lib/content";
+import { projects } from "./content/projects";
+import { experience } from "./content/experience";
 
 const ScrollToPlace = () => {
   const { pathname, hash, key } = useLocation();
@@ -18,7 +19,6 @@ const ScrollToPlace = () => {
 };
 
 function App() {
-  const { projects, experience } = useContent();
   return (
     <MotionConfig reducedMotion="user">
       <Router>

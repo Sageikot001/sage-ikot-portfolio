@@ -1,5 +1,4 @@
-// Every project on the site. If Supabase is connected, rows there with the same
-// slug replace these, and new rows are added.
+// Every project on the site. Images go in public/work.
 //
 // tier: 'featured' also plays on the monitor in the 3D scene, 'more' and
 //       'earlier' are cards further down the page.
@@ -80,9 +79,19 @@ export const projects = [
       services: ['Coach AI', 'Daily plan generator', 'Notifications', 'Resource library'],
     },
     stack: ['Expo', 'React Native', 'TypeScript', 'Django', 'OpenAI', 'Firebase'],
-    image: '/work/brae100-shield.webp',
-    image_style: 'icon',
-    image_bg: '#1c3a34',
+    image: '/work/brae100.webp',
+    image_style: 'screen',
+    gallery: {
+      shape: 'phone',
+      note: 'The app isn’t public, so these are its real screens with sample data.',
+      items: [
+        { src: '/work/brae100-welcome.webp', caption: 'Welcome' },
+        { src: '/work/brae100-tracking.webp', caption: 'Today’s plan' },
+        { src: '/work/brae100-coach.webp', caption: 'AI coach' },
+        { src: '/work/brae100-progress.webp', caption: 'The 100-day climb' },
+        { src: '/work/brae100-library.webp', caption: 'Resource library' },
+      ],
+    },
     links: [],
   },
   {
@@ -126,7 +135,7 @@ export const projects = [
     stack: ['HTML', 'CSS', 'JavaScript'],
     image: '/work/anchor.webp',
     image_style: 'screen',
-    links: [],
+    links: [{ label: 'Visit the site', url: 'https://anchorappointments.com' }],
   },
 
   {
@@ -197,7 +206,7 @@ export const projects = [
     name: 'Chulii Integrated Services',
     tier: 'more',
     role: 'Designer and developer',
-    status: 'Site built',
+    status: 'Built, not online yet',
     year: '2026',
     summary:
       'A website for a company that supplies building materials and cleans up after construction. Enquiries go straight to WhatsApp.',
@@ -207,6 +216,14 @@ export const projects = [
     ],
     stack: ['Next.js', 'Tailwind CSS'],
     image: '/work/chulii.webp',
+    gallery: {
+      shape: 'desktop',
+      items: [
+        { src: '/work/chulii-services.webp', caption: 'Services' },
+        { src: '/work/chulii-supplies.webp', caption: 'Building supplies' },
+        { src: '/work/chulii-cleaning.webp', caption: 'Cleaning' },
+      ],
+    },
     links: [],
   },
 

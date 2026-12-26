@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { About, Contact, Experience, Hero, PriceRange, Tech, Works } from "../components";
+import { About, Contact, Experience, Feedbacks, Hero, PriceRange, Tech, Works } from "../components";
 import { StarsCanvas } from "../components/canvas";
 import { useStill } from "../lib/useMedia";
 
@@ -14,6 +14,7 @@ const Home = ({ projects, experience }) => {
       <Experience experience={experience} />
       <Tech />
       <Works projects={projects} />
+      <Feedbacks />
       <div className="relative z-0">
         <PriceRange />
         <Contact />
