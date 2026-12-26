@@ -1,84 +1,45 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { styles } from "../styles";
 import { navLinks } from "../constants";
 import { logo, menu, close } from "../assets";
 
 const Navbar = () => {
-  const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
-    <nav
-      className={`${styles.paddingX} w-full flex items-center py-5 fixed top-0 z-20 bg-primary`}
-    >
+    <nav aria-label="Main" className={`${styles.paddingX} w-full flex items-center py-4 fixed top-0 z-20 bg-primary`}>
       <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
-        <Link
-          to="/"
-          className="flex items-center gap-2"
-          onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
-          }}
-        >
-          <p className="text-white text-18px font-bold cursor-pointer flex justify-center items-center">
-            S
-            <img src={logo} alt="logo" className="w-9 h-9 object-contain" />
-            GE <span className="sm:block hidden">_Ikot</span>
-          </p>
+        <Link to="/" aria-label="Sage Ikot, home" className="flex items-center text-white text-[18px] font-bold">
+          S
+          <img src={logo} alt="" className="w-9 h-9 object-contain" />
+          GE<span className="sm:block hidden">_Ikot</span>
         </Link>
-        <ul className="list-none hidden sm:flex flex-row gap-10">
+        <ul className="list-none hidden sm:flex flex-row gap-6 md:gap-10">
           {navLinks.map((link) => (
-            <li
-              key={link.id}
-              className={`${
-                active === link.title ? "text-white" : "text-secondary"
-              } hover:text-white text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(link.title)}
-            >
-              {link.id === 'add-project' ? (
-                <Link to={link.path}>{link.title}</Link>
-              ) : (
-                <a href={`#${link.id}`}>{link.title}</a>
-              )}
+            <li key={link.id}>
+              <Link to={`/#${link.id}`} className="text-secondary hover:text-white text-[17px] font-medium">
+                {link.title}
+              </Link>
             </li>
           ))}
         </ul>
 
-        <div className="sm:hidden flex flex-1 justify-end items-center">
-          <img
-            src={toggle ? close : menu}
-            alt="menu"
-            className="w-[28px] h-[28px] object-contain cursor-pointer"
-            onClick={() => setToggle(!toggle)}
-          />
-
-          <div
-            className={`${
-              !toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
-          >
-            <ul className="list-none flex justify-end items-start flex-col gap-4">
+        <div className="sm:hidden">
+          <button type="button" className="p-2 -mr-2" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
+            <img src={open ? close : menu} alt="" className="w-7 h-7 object-contain" />
+          </button>
+          {open && (
+            <ul className="p-6 black-gradient absolute top-16 right-0 mx-4 my-2 min-w-[180px] rounded-xl flex flex-col gap-4">
               {navLinks.map((link) => (
-                <li
-                  key={link.id}
-                  className={`${
-                    active === link.title ? "text-white" : "text-secondary"
-                  } font-poppins font-medium cursor-pointer text-[16px]`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(link.title);
-                  }}
-                >
-                  {link.id === 'add-project' ? (
-                    <Link to={link.path}>{link.title}</Link>
-                  ) : (
-                    <a href={`#${link.id}`}>{link.title}</a>
-                  )}
+                <li key={link.id}>
+                  <Link to={`/#${link.id}`} onClick={() => setOpen(false)} className="block text-secondary hover:text-white font-medium text-[16px]">
+                    {link.title}
+                  </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          )}
         </div>
       </div>
     </nav>

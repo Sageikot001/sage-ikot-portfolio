@@ -1,75 +1,50 @@
-import React from 'react'
-import {Tilt} from 'react-tilt';
-import { motion } from 'framer-motion';
-import { Document, Page } from 'react-pdf'
+import { Tilt } from "react-tilt";
+import { motion } from "framer-motion";
 
-import { styles } from '../styles';
-import { services } from '../constants';
-import { fadeIn, textVariant } from '../utils/motion';
-import { SectionWrapper } from '../hoc'
-import cv from '../assets/cv.pdf'
+import { styles } from "../styles";
+import { services } from "../constants";
+import { fadeIn, textVariant } from "../utils/motion";
+import { SectionWrapper } from "../hoc";
+import cv from "../assets/cv.pdf";
 
-const ServiceCard = ({ index, title, icon}) => {
-  return (
-    <Tilt className='xs:w-[250px] w-full'>
-      <motion.div 
-      variants={fadeIn("right", "spring", 0.5 * index, 0.75 )}
-      className='w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card '
-      >
-        <div 
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450
-        }}
-        className='bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col'
-        >
-          <img src={icon} alt={title} className='w-16 h-16 object-contain' />
-          <h3 className='text-white text-[20px] font-bold text-center'>{title}</h3>
-        </div>
-      </motion.div>
-   </Tilt>
-  )
-}
+const ServiceCard = ({ index, title, icon }) => (
+  <Tilt className="w-full" options={{ max: 25, scale: 1, speed: 450 }}>
+    <motion.div variants={fadeIn("right", "spring", 0.2 * index, 0.75)} className="w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card">
+      <div className="bg-tertiary rounded-[20px] py-6 px-6 min-h-[180px] sm:min-h-[260px] flex justify-evenly items-center flex-col">
+        <img src={icon} alt="" className="w-16 h-16 object-contain" />
+        <h3 className="text-white text-[19px] font-bold text-center">{title}</h3>
+      </div>
+    </motion.div>
+  </Tilt>
+);
 
-const About = () => {
-  return (
-    <>
+const button = "bg-tertiary border border-[#2d2657] hover:border-[#915eff] py-3 px-8 rounded-xl text-white font-bold shadow-md shadow-primary";
+
+const About = () => (
+  <>
     <motion.div variants={textVariant()}>
       <p className={styles.sectionSubText}>Introduction</p>
       <h2 className={styles.sectionHeadText}>Overview.</h2>
     </motion.div>
 
-    <motion.p 
-    variants={fadeIn("", "", 0.1, 1)}
-    className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'>
-      I am a skilled software developer with experience in Typescript and JavaScript, and expertise in frameworks like React, Node.js and React Native.
-      I'm a quick learner, highly motivated and creative individual. I collaborate closely with clients and teams to create efficient, scalable, and user-friendly solutions that solve real world challenges. Lets work together to bring your ideas to life.
+    <motion.p variants={fadeIn("", "", 0.1, 1)} className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]">
+      I&apos;m a full-stack software developer working in TypeScript and Python, with React, Next.js, React Native, Node.js
+      and Django. This year I worked on a care app that&apos;s live on the App Store, built a wellness app around an AI coach,
+      and built a trading platform on my own from the database up. I like working close to the people who will use the
+      software, and I look after it once it ships.
     </motion.p>
 
-    <div className=" mt-20 flex flex-1 flex-wrap gap-10">
-      {services.map((services, index) => (<ServiceCard key={services.title} index={index} {...services} />
+    <div className="mt-16 grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
+      {services.map((service, index) => (
+        <ServiceCard key={service.title} index={index} {...service} />
       ))}
     </div>
 
-    <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-10">
-      <a
-        href={cv}
-        download="YourName_CV.pdf"
-        className="bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary"
-      >
-        Download CV
-      </a>
-      
-      <button
-        onClick={() => window.open(cv, '_blank')}
-        className="bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary"
-      >
-        View CV
-      </button>
+    <div className="mt-12 flex flex-col xs:flex-row items-center justify-center gap-5">
+      <a href={cv} download="Nsikak_Ikot_CV.pdf" className={button}>Download CV</a>
+      <a href={cv} target="_blank" rel="noreferrer" className={button}>View CV</a>
     </div>
-    </>
-  )
-}
+  </>
+);
 
-export default SectionWrapper (About, "about") 
+export default SectionWrapper(About, "about");

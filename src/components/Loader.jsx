@@ -1,21 +1,16 @@
-import { Html, useProgress } from  "@react-three/drei";
+import { Html, useProgress } from "@react-three/drei";
 
 const Loader = () => {
-  const { progress  } = useProgress();
+  const { progress } = useProgress();
 
   return (
-    <Html>
-      <span className="canvas-load"></span>
-      <p
-      style={{
-        fontSize: 14,
-        color: '#f1f1f1',
-        fontWeight: 800,
-        marginTop: 40
-      }}
-      >{progress.toFixed(2)}%</p>
+    <Html center>
+      <div className="flex flex-col items-center">
+        <span className="canvas-loader" />
+        <p className="mt-10 text-[14px] font-extrabold text-[#f1f1f1]">{Math.round(progress)}%</p>
+      </div>
     </Html>
-  )
-}
+  );
+};
 
-export default Loader
+export default Loader;

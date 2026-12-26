@@ -1,39 +1,43 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { SpeedInsights } from '@vercel/speed-insights/react';
-import { About, Contact, Experience, Feedbacks, Hero, Navbar, Tech, Works, StarsCanvas } from './components';
-import AddProject from './pages/AddProject';
-import PriceRange from './components/PriceRange';
+import { useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
+import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Footer, Navbar } from "./components";
+import Home from "./pages/Home";
+import Project from "./pages/Project";
+import NotFound from "./pages/NotFound";
+import { useContent } from "./lib/content";
 
-// Create a Home component for the main page content
-const Home = () => (
-  <div className='relative z-0 bg-primary'>
-    <div className='bg-hero-pattern bg-cover bg-no-repeat bg-center'>
-      <Navbar />
-      <Hero />
-    </div>
-    <About/>
-    <Experience/>
-    <Tech/>
-    <Works/>
-    <Feedbacks/>
-    <div className='relative z-0'>
-      <PriceRange />
-      <Contact/>
-      <StarsCanvas/>
-    </div>
-  </div>
-);
+const ScrollToPlace = () => {
+  const { pathname, hash, key } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash, key]);
+  return null;
+};
 
 function App() {
+  const { projects, experience } = useContent();
   return (
-    <Router>
-      <SpeedInsights />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/add-project" element={<AddProject />} />
-      </Routes>
-    </Router>
-  )
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <SpeedInsights />
+        <ScrollToPlace />
+        <div className="relative z-0 bg-primary">
+          <Navbar />
+          <main>
+            <Routes>
+              <Route path="/" element={<Home projects={projects} experience={experience} />} />
+              <Route path="/work/:slug" element={<Project projects={projects} />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </MotionConfig>
+  );
 }
 
-export default App
+export default App;

@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { Suspense, useState } from "react";
 import { motion } from "framer-motion";
 import { send } from "@emailjs/browser";
 
@@ -6,29 +6,27 @@ import { styles } from "../styles";
 import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
+import { useStill } from "../lib/useMedia";
 
 
 const Contact = () => {
-  const formRef = useRef();
   const [form, setForm] = useState({
     name: "",
     email: "",
     message: "",
   });
-  const [loading, setLoading] = useState(false);
+  const [state, setState] = useState('idle');
+  const still = useStill();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm({ ...form, [name]: value })
   }
 
-  // s-e-ACkImLmrW9hjZ
-// template_l898sc9
-// service_0t54xft
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setLoading(true);
+    setState('sending');
     send(
       "service_0t54xft", 
       "template_l898sc9", 
@@ -42,21 +40,9 @@ const Contact = () => {
       's-e-ACkImLmrW9hjZ'
       )
     .then(() => {
- setLoading(false);
- alert('Thank you. I will get back to you as soon as possible.');
-
-      setForm({
-        name:  '',
-        email: '',
-        message: '',
-      })
-      }, (error) => {
-        setLoading(false)
-
-        console.log(error);
-
-        alert('Something went wrong.')
-    })
+      setState('sent');
+      setForm({ name: '', email: '', message: '' });
+    }, () => setState('failed'));
   }
 
   return <div className="xl:mt-12 xl:flex-row flex-col-reverse flex gap-10 overflow-hidden">
@@ -66,7 +52,6 @@ const Contact = () => {
       <h3 className={styles.sectionHeadText}>Contact.</h3>
 
       <form 
-      ref={formRef}
       onSubmit={handleSubmit}
       className="mt-12 flex flex-col gap-8"
       >
@@ -75,10 +60,11 @@ const Contact = () => {
           <input 
           type="text"
           name="name"
+          required
           value={form.name}
           onChange={handleChange}
           placeholder="What's your name?"
-          className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlined-none border-none font-medium "
+          className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg border-none font-medium "
           />
 
         </label>
@@ -87,10 +73,11 @@ const Contact = () => {
           <input 
           type="email"
           name="email"
+          required
           value={form.email}
           onChange={handleChange}
           placeholder="What's your email?"
-          className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlined-none border-none font-medium "
+          className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg border-none font-medium "
           />
 
         </label>
@@ -99,55 +86,27 @@ const Contact = () => {
           <textarea 
           rows="7"
           name="message"
+          required
           value={form.message}
           onChange={handleChange}
           placeholder="What do you want to say?"
-          className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlined-none border-none font-medium "
+          className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg border-none font-medium "
           />
 
         </label>
 
         <button
         type="submit"
+        disabled={state === 'sending'}
         className="bg-tertiary py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl"
         >
-          {loading ? 'Sending...' : 'Send'}
+          {state === 'sending' ? 'Sending...' : 'Send'}
         </button>
 
-        <div className=" flex justify-center gap-6">
-      <a
-        href="https://github.com/Sageikot001"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-      >
-        <img src="https://img.icons8.com/3d-fluency/100/github.png" alt="github" className="w-1/2 h-1/2 object-contain" />
-      </a>
-      <a
-        href="https://www.linkedin.com/in/nsikakabasi-ikot-bb7434168/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-      >
-        <img src="https://img.icons8.com/3d-fluency/100/linkedin--v2.png" alt="linkedin" className="w-1/2 h-1/2 object-contain" />
-      </a>
-      <a
-        href="https://x.com/Ikotnsikak"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-      >
-        <img src="https://img.icons8.com/material-outlined/100/twitterx--v2.png" alt="twitter" className="w-1/2 h-1/2 object-contain" />
-      </a>
-      <a
-        href="https://www.upwork.com/freelancers/~01f45ba51c73c37876?s=1110580755057594368"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-      >
-        <img src="https://img.icons8.com/external-tal-revivo-shadow-tal-revivo/100/external-upwork-a-global-freelancing-platform-where-professionals-connect-and-collaborate-remotely-logo-shadow-tal-revivo.png" alt="upwork" className="w-1/2 h-1/2 object-contain" />
-      </a>
-    </div>
+        <p role="status" className="text-white">
+          {state === 'sent' && 'Message sent. I’ll reply by email.'}
+          {state === 'failed' && 'The message didn’t send. Try again, or reach me on LinkedIn below.'}
+        </p>
       </form>
       
     </motion.div>
@@ -155,7 +114,7 @@ const Contact = () => {
     <motion.div variants={slideIn('right', "tween", 0.2, 1 )}
     className="xl:flex-1 xl:h-[750px] md:h-[550px] h-[350px] "
     >
-      <EarthCanvas />
+      <Suspense fallback={null}><EarthCanvas still={still} /></Suspense>
     </motion.div>
   </div>;
 };
