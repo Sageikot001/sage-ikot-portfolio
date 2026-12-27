@@ -264,7 +264,7 @@ export const projects = [
         { src: '/work/chulii-cleaning.webp', caption: 'Cleaning' },
       ],
     },
-    links: [{ label: 'Visit the site', url: 'https://chulii-services.vercel.app' }],
+    links: [{ label: 'Visit the site', url: 'https://sage-ikot-portfolio.vercel.app/chulii/' }],
   },
   {
     slug: 'easybookr',
