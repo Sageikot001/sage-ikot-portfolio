@@ -94,6 +94,46 @@ export const projects = [
     links: [],
   },
   {
+    slug: 'carepoint',
+    name: 'CarePoint',
+    tier: 'featured',
+    role: 'Lead mobile developer, with a co-developer on the API',
+    status: 'In development',
+    year: '2026',
+    summary:
+      'One healthcare app for patients, doctors and pharmacies. Patients order medicine and book consultations, doctors prescribe, and pharmacies manage stock and orders.',
+    problem:
+      'Patients, doctors and pharmacies need the same records but do completely different jobs with them. The app had to give each one its own tools without becoming three separate products.',
+    did: [
+      'Built the React Native app and gave each account type its own home, menu and screens.',
+      'Built the patient side: pharmacy search, consultations, medication schedules, wellness calculators, ambulance contacts and a wallet.',
+      'Built the doctor side: patients, appointments, chat, records, prescriptions and earnings.',
+      'Built the pharmacy side: stock, the prescription queue, orders and sales analytics.',
+      'Moved the app from Expo 53 to 54, and linked sign-in to the hosted API.',
+    ],
+    system: {
+      app: ['Mobile app', 'React Native, Expo'],
+      api: ['API', 'Node.js, Express, MongoDB, Redis'],
+      services: ['Records and prescriptions', 'Appointments', 'Pharmacy stock and orders', 'Payments'],
+    },
+    stack: ['React Native', 'Expo', 'Node.js', 'MongoDB', 'Paystack'],
+    image: '/work/carepoint.webp',
+    image_style: 'screen',
+    gallery: {
+      shape: 'phone',
+      note: 'Real screens from the app, shown with sample data.',
+      items: [
+        { src: '/work/carepoint-welcome.webp', caption: 'Choose an account' },
+        { src: '/work/carepoint-health.webp', caption: 'Patient: my health' },
+        { src: '/work/carepoint-wellness.webp', caption: 'Patient: wellness' },
+        { src: '/work/carepoint-patients.webp', caption: 'Doctor: patients' },
+        { src: '/work/carepoint-rx.webp', caption: 'Doctor: prescriptions' },
+        { src: '/work/carepoint-pharmacy.webp', caption: 'Pharmacy: home' },
+      ],
+    },
+    links: [{ label: 'View the code', url: 'https://github.com/Sageikot001/PMS-mobile' }],
+  },
+  {
     slug: 'novba',
     name: 'Novba',
     tier: 'featured',
