@@ -1,6 +1,7 @@
 // Every project on the site. Images go in public/work.
 //
 // tier: 'featured' also plays on the monitor in the 3D scene, 'more' doesn't.
+// did_title: heading for the `did` list when it isn't "What I built".
 
 export const projects = [
   {
@@ -182,7 +183,7 @@ export const projects = [
     name: 'AI cold-calling agent',
     tier: 'more',
     role: 'Developer',
-    status: 'Prototype',
+    status: 'Working demo',
     year: '2026',
     summary:
       'A voice agent that calls a lead and holds the conversation. A second model reads the transcript, logs the outcome, books the appointment and respects do-not-call requests.',
@@ -245,13 +246,13 @@ export const projects = [
     name: 'Chulii Integrated Services',
     tier: 'more',
     role: 'Designer and developer',
-    status: 'Built, not online yet',
+    status: 'Live preview',
     year: '2026',
     summary:
-      'A website for a company that supplies building materials and cleans up after construction. Enquiries go straight to WhatsApp.',
+      'A website for a company that supplies building materials and cleans up after construction. Quote requests are written up and sent on WhatsApp.',
     did: [
       'Designed and built the home, services, supplies, cleaning and contact pages.',
-      'Made WhatsApp the main way to ask for a quote, from every page.',
+      'Built the quote form to open WhatsApp with the message already written, once the business adds its number.',
     ],
     stack: ['Next.js', 'Tailwind CSS'],
     image: '/work/chulii.webp',
@@ -263,6 +264,58 @@ export const projects = [
         { src: '/work/chulii-cleaning.webp', caption: 'Cleaning' },
       ],
     },
-    links: [],
+    links: [{ label: 'Visit the site', url: 'https://chulii-services.vercel.app' }],
+  },
+  {
+    slug: 'easybookr',
+    name: 'EasyBookr',
+    tier: 'more',
+    role: 'Full-stack developer, for Jacques Africa',
+    status: 'Built June to October 2025',
+    year: '2025',
+    summary:
+      'Booking software for businesses that rent out spaces. A team manages rooms, prices and refunds, and the Social Atelier website reads its spaces and availability through the API.',
+    problem:
+      'A venue takes bookings from its own staff, from a shared link and from its website. All three have to agree on what is free, and the money has to follow each booking, refunds included.',
+    did: [
+      'Built spaces with hourly prices, opening times, photos, caution fees and rooms that are booked together.',
+      'Built public booking links, so a customer can check free times and book without an account.',
+      'Built an API with its own keys for client websites. It tells the Social Atelier site when a space changes, so the site only reloads what it needs.',
+      'Built refunds through Paystack, from checking the bank account to tracking the transfer.',
+      'Added team invites with admin, editor and viewer roles.',
+    ],
+    system: {
+      app: ['Client websites', 'Social Atelier, public booking links'],
+      api: ['API', 'Node.js, Express, MongoDB'],
+      services: ['Paystack payments and refunds', 'Booking emails', 'Photo storage', 'Team roles'],
+    },
+    stack: ['TypeScript', 'React', 'Node.js', 'Express', 'MongoDB', 'Paystack'],
+    image: '/work/easybookr.webp',
+    links: [{ label: 'See the EasyBookr site', url: 'https://easybookr-web.vercel.app' }],
+  },
+  {
+    slug: 'easyfynd',
+    name: 'EasyFynd',
+    tier: 'more',
+    role: 'Chief Sales Officer, business side',
+    status: 'Live on web, iOS and Android',
+    year: '2026',
+    summary:
+      'A platform for finding, booking, renting and buying property in Nigeria, with a website and mobile apps. I work on the business side: hotel partnerships, and what partners need from the product.',
+    problem:
+      'A booking platform is only as useful as the places on it. Hotels need a reason to list, and what they ask for has to reach the people building the product.',
+    did_title: 'What I do',
+    did: [
+      'Lead partnerships with hotels, from the first call to closing the deal in person.',
+      'Bring what partners ask for back to the product team.',
+      'Help market the website and the mobile apps.',
+    ],
+    stack: ['Web', 'iOS', 'Android'],
+    image: '/work/easyfynd.webp',
+    links: [
+      { label: 'Visit EasyFynd', url: 'https://easyfynd.com' },
+      { label: 'App Store', url: 'https://apps.apple.com/us/app/easyfynd/id6743250887' },
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.easyfynd.easyfynd' },
+    ],
   },
 ];

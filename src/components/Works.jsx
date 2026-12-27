@@ -31,7 +31,7 @@ const Works = ({ projects }) => (
       <h2 className={styles.sectionHeadText}>Projects.</h2>
     </motion.div>
     <p className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]">
-      What I built this year, for clients and for myself. Open any project for the problem, my part in it and the stack.
+      What I’ve worked on lately, for clients and for myself. Open any project for the problem, my part in it and the stack.
     </p>
     <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
       {projects.map((p) => <li key={p.slug}><ProjectCard project={p} /></li>)}

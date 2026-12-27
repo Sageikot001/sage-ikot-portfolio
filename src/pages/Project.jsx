@@ -72,7 +72,7 @@ const Project = ({ projects }) => {
           )}
           {project.did?.length > 0 && (
             <>
-              <h2 className="text-white font-black text-[28px]">What I built</h2>
+              <h2 className="text-white font-black text-[28px]">{project.did_title ?? "What I built"}</h2>
               <ul className="mt-4 list-disc ml-5 space-y-3 marker:text-[#915eff]">
                 {project.did.map((d) => <li key={d} className="text-white-100 text-[17px] leading-[28px] pl-1">{d}</li>)}
               </ul>
