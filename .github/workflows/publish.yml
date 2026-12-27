@@ -1,0 +1,19 @@
+name: Publish update
+on:
+  push:
+    branches: [publish-tmp]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fast-forward main to the uploaded commits
+        run: |
+          cat portfolio.part* > /tmp/update.bundle
+          git fetch /tmp/update.bundle main:incoming
+          git merge-base --is-ancestor origin/main incoming
+          git push origin incoming:main
